@@ -1,5 +1,5 @@
 node {
-    def appDir = '/var/www/node-app'
+    def appDir = '/var/www/phishing_app'
     }
     stage('Clone') {
         deleteDir()
@@ -20,3 +20,5 @@ node {
         """
     }
 }
+
+
