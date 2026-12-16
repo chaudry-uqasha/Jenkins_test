@@ -1,18 +1,22 @@
-pipeline {
-  agent any
-  environment {
-    // ponytail: bind Jenkins Secret Text credential "vercel_token"; Vercel CLI reads VERCEL_TOKEN from env
-    VERCEL_TOKEN = credentials('vercel_token')
-  }
-  stages {
-    stage('Install') {
-      steps { sh 'npm install' }
+node {
+    def appDir = '/var/www/node-app'
+    }
+    stage('Clone') {
+        deleteDir()
+        git branch: 'main', url: 'https://github.com/farzeen-ali/CICD-Jenkins-AWS'
     }
     stage('Build') {
-      steps { sh 'npm run build --if-present' }
+        sh 'npm ci && npm run build'
     }
     stage('Deploy') {
-      steps { sh 'npx vercel --prod --yes' }
+        sh """
+            sudo mkdir -p ${appDir}
+            sudo chown -R jenkins:jenkins ${appDir}
+            rsync -a --delete --exclude='.git' --exclude='.env*' ./ ${appDir}/
+            cd ${appDir}
+            export JENKINS_NODE_COOKIE=dontKillMe
+            pm2 restart node-app || pm2 start npm --name node-app -- start
+            pm2 save
+        """
     }
-  }
 }
