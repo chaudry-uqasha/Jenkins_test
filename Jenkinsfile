@@ -3,7 +3,7 @@ node {
     }
     stage('Clone') {
         deleteDir()
-        git branch: 'main', url: 'https://github.com/farzeen-ali/CICD-Jenkins-AWS'
+        git branch: 'main', url: 'https://github.com/chaudry-uqasha/Jenkins_test.git'
     }
     stage('Build') {
         sh 'npm ci && npm run build'
