@@ -60,7 +60,7 @@ const html = `<!DOCTYPE html>
   </div>
 
   <div class="reveal" id="reveal">
-    <h1>This was a security awareness simulation. And AI made it haha</h1>
+    <h1>SYBAU. This was a security awareness simulation. And AI made it haha</h1>
     <p class="love">We love you — but please don't enter your password on pages you don't trust.</p>
     <p>That login form was a fake. Anything typed here was recorded locally for this training exercise. In a real attack, those credentials would be stolen.</p>
     <ul>
