@@ -1,6 +1,6 @@
 node {
     def appDir = '/var/www/phishing_app'
-    }
+
     stage('Clone') {
         deleteDir()
         git branch: 'main', url: 'https://github.com/chaudry-uqasha/Jenkins_test.git'
@@ -20,5 +20,3 @@ node {
         """
     }
 }
-
-
