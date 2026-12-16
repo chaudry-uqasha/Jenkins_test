@@ -1,22 +1,32 @@
 node {
-    def appDir = '/var/www/node-app'
+    def appDir = '/var/www/nextjs-app'
 
-    stage('Clone') {
+    stage('Clean Workspace'){
+        echo 'Cleaning Jenkins Workspace'
         deleteDir()
-        git branch: 'main', url: 'https://github.com/chaudry-uqasha/Jenkins_test.git'
     }
-    stage('Build') {
-        sh 'npm ci && npm run build'
+
+    stage('Clone Repo'){
+        echo 'Cloning the repo'
+        git(
+            branch: 'main',
+            url: 'https://github.com/chaudry-uqasha/Jenkins_test'
+        )
     }
-    stage('Deploy') {
+
+    stage('Deploy to EC2'){
+        echo 'Deploying to EC2'
         sh """
             sudo mkdir -p ${appDir}
             sudo chown -R jenkins:jenkins ${appDir}
-            rsync -a --delete --exclude='.git' --exclude='.env*' ./ ${appDir}/
+
+            rsync -av --delete --exclude='.git' --exclude='node_modules' ./ ${appDir}
+
             cd ${appDir}
-            export JENKINS_NODE_COOKIE=dontKillMe
-            pm2 restart node-app || pm2 start npm --name node-app -- start
-            pm2 save
+            sudo npm install
+            sudo npm run build
+            sudo fuser -k 3000/tcp || true
+            npm run start
         """
     }
 }
